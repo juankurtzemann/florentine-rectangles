@@ -1,0 +1,52 @@
+-- GENERADO POR gen.py desde florentinos/certificados/FR_8_44.txt. No editar a mano.
+import Florentinos.Check
+
+/-!
+# F(44) ≥ 8
+
+Certificado `FR_8_44.txt` (8 filas, 44 símbolos). Técnica: `decide +kernel` sobre el
+verificador `check` (corrección: `check_correct`). Sin `native_decide`.
+
+Comentario del certificado: N=44 estructura=G:4:2:0:0,0-3,+;1,0-3,+ (orbsa + filas.py)
+
+Cada fila va empaquetada en un natural en base 64 (dígito k = símbolo en la posición k), porque un
+literal con miles de números no se elabora; `gen.py` comprueba la ida y vuelta, y de todos modos el
+verificador chequea las filas que salen de desempaquetar (`rows_8_44`), no el archivo. Filas:
+
+```
+  8 30 42 7 13 18 20 9 3 2 23 24 33 38 17 34 41 12 37 29 6 27 25 4 31 39 14 43 32 19 36 35 26 21 0 1 11 22 16 15 5 40 28 10
+  11 29 41 6 12 17 23 8 2 1 22 27 32 37 16 33 40 15 36 28 5 26 24 7 30 38 13 42 35 18 39 34 25 20 3 0 10 21 19 14 4 43 31 9
+  10 28 40 5 15 16 22 11 1 0 21 26 35 36 19 32 43 14 39 31 4 25 27 6 29 37 12 41 34 17 38 33 24 23 2 3 9 20 18 13 7 42 30 8
+  9 31 43 4 14 19 21 10 0 3 20 25 34 39 18 35 42 13 38 30 7 24 26 5 28 36 15 40 33 16 37 32 27 22 1 2 8 23 17 12 6 41 29 11
+  32 38 5 17 8 25 14 35 41 24 39 42 0 23 1 28 15 11 4 22 29 18 16 31 20 6 9 13 30 3 21 2 40 37 26 43 33 12 27 10 19 7 36 34
+  35 37 4 16 11 24 13 34 40 27 38 41 3 22 0 31 14 10 7 21 28 17 19 30 23 5 8 12 29 2 20 1 43 36 25 42 32 15 26 9 18 6 39 33
+  34 36 7 19 10 27 12 33 43 26 37 40 2 21 3 30 13 9 6 20 31 16 18 29 22 4 11 15 28 1 23 0 42 39 24 41 35 14 25 8 17 5 38 32
+  33 39 6 18 9 26 15 32 42 25 36 43 1 20 2 29 12 8 5 23 30 19 17 28 21 7 10 14 31 0 22 3 41 38 27 40 34 13 24 11 16 4 37 35
+```
+-/
+
+namespace Florentinos
+
+/-- Las 8 filas del certificado, empaquetadas en base 64. -/
+def packed_8_44 : List Nat :=
+  [4838852109535074664949218589368333142159061041269932006778006288030653336168328,
+    4397732210787424526426687647483596628880047686081683155734127275690197998278475,
+    3927219042544691080280694386546852076781293916881963013709680929475735324100362,
+    5309372234737711010441610270212531296772026945803647681409957709164362574510025,
+    16009081742439192940546426899998741391390888541506049271218972383612377650977184,
+    15567509529144482792786099769777220776508040136205867835674321148111766455077219,
+    15096989293513904900251239249579009170109515276260636534522496206182461897210146,
+    16479142596107906535213343838394625760832224137589183150459604343459102954383841]
+
+/-- Las 8 filas del certificado. -/
+noncomputable def rows_8_44 : List (List Nat) := unpackRows 64 44 packed_8_44
+
+theorem check_8_44 : check 8 44 rows_8_44 = true := by decide +kernel
+
+/-- Las filas del certificado forman un rectángulo florentino (definición literal). -/
+theorem isFlorentine_8_44 : IsFlorentine 44 rows_8_44 := (check_correct check_8_44).2
+
+/-- **F(44) ≥ 8.** -/
+theorem florentine_8_44 : HasFlorentine 8 44 := hasFlorentine_of_check rows_8_44 check_8_44
+
+end Florentinos

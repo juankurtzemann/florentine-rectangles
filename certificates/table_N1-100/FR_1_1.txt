@@ -1,0 +1,2 @@
+# fila identidad y su reversa (trivial)
+0

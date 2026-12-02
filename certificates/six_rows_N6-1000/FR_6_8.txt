@@ -1,0 +1,7 @@
+# N=8 6 filas, metodo=previo (6 filas de certificados/FR_7_8.txt) (seis/campania.py)
+2 7 0 6 3 1 4 5
+1 7 6 5 2 0 3 4
+0 7 5 4 1 6 2 3
+6 7 4 3 0 5 1 2
+5 7 3 2 6 4 0 1
+4 7 2 1 5 3 6 0

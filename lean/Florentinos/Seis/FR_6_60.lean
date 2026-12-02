@@ -1,0 +1,48 @@
+-- GENERADO POR gen.py desde florentinos/seis/certificados/FR_6_60.txt. No editar a mano.
+import Florentinos.Check
+
+/-!
+# F(60) ≥ 6
+
+Certificado `FR_6_60.txt` (6 filas, 60 símbolos). Técnica: `decide +kernel` sobre el
+verificador `check` (corrección: `check_correct`). Sin `native_decide`.
+
+Comentario del certificado: N=60 6 filas, metodo=z3 (Z_3 con reversas, orbas semilla 1) (seis/campania.py)
+
+Cada fila va empaquetada en un natural en base 64 (dígito k = símbolo en la posición k), porque un
+literal con miles de números no se elabora; `gen.py` comprueba la ida y vuelta, y de todos modos el
+verificador chequea las filas que salen de desempaquetar (`rows_6_60`), no el archivo. Filas:
+
+```
+  41 9 59 49 25 15 44 39 56 53 11 29 58 30 28 5 13 22 37 48 42 38 55 24 31 26 52 27 33 23 4 17 45 10 34 6 18 32 51 36 57 3 20 43 2 1 19 54 50 16 14 46 47 0 12 7 21 8 40 35
+  35 40 8 21 7 12 0 47 46 14 16 50 54 19 1 2 43 20 3 57 36 51 32 18 6 34 10 45 17 4 23 33 27 52 26 31 24 55 38 42 48 37 22 13 5 28 30 58 29 11 53 56 39 44 15 25 49 59 9 41
+  40 11 58 48 24 17 43 41 55 52 10 28 57 32 27 4 12 21 36 50 44 37 54 26 30 25 51 29 35 22 3 16 47 9 33 8 20 31 53 38 59 5 19 42 1 0 18 56 49 15 13 45 46 2 14 6 23 7 39 34
+  34 39 7 23 6 14 2 46 45 13 15 49 56 18 0 1 42 19 5 59 38 53 31 20 8 33 9 47 16 3 22 35 29 51 25 30 26 54 37 44 50 36 21 12 4 27 32 57 28 10 52 55 41 43 17 24 48 58 11 40
+  39 10 57 50 26 16 42 40 54 51 9 27 59 31 29 3 14 23 38 49 43 36 56 25 32 24 53 28 34 21 5 15 46 11 35 7 19 30 52 37 58 4 18 44 0 2 20 55 48 17 12 47 45 1 13 8 22 6 41 33
+  33 41 6 22 8 13 1 45 47 12 17 48 55 20 2 0 44 18 4 58 37 52 30 19 7 35 11 46 15 5 21 34 28 53 24 32 25 56 36 43 49 38 23 14 3 29 31 59 27 9 51 54 40 42 16 26 50 57 10 39
+```
+-/
+
+namespace Florentinos.Seis
+
+/-- Las 6 filas del certificado, empaquetadas en base 64. -/
+def packed_6_60 : List Nat :=
+  [1307368838332327324055671494821429332423191745824980277597999794028486619292501877610815052284347925165224553,
+    1510230958170625132768197614792557843352896146149413965495991395784811688333531076391251283884612068012493347,
+    1270090804693773100746089278333109601703170522691258417444622187252341174927344198393550426018154448393839336,
+    1474672628540347345575147602282229115975581453331826315494537478137304871052839230005893034255347837594008034,
+    1234532481522695470286187680125108315837418781687451021594491807329158539348861663907218083390304765371716263,
+    1437394601359415928613456798087482739328167765349465473780448224169006526628732787916597631187927536250677857]
+
+/-- Las 6 filas del certificado. -/
+noncomputable def rows_6_60 : List (List Nat) := unpackRows 64 60 packed_6_60
+
+theorem check_6_60 : check 6 60 rows_6_60 = true := by decide +kernel
+
+/-- Las filas del certificado forman un rectángulo florentino (definición literal). -/
+theorem isFlorentine_6_60 : IsFlorentine 60 rows_6_60 := (check_correct check_6_60).2
+
+/-- **F(60) ≥ 6.** -/
+theorem florentine_6_60 : HasFlorentine 6 60 := hasFlorentine_of_check rows_6_60 check_6_60
+
+end Florentinos.Seis

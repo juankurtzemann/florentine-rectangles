@@ -1,0 +1,80 @@
+-- GENERADO POR gen.py desde florentinos/certificados/FR_22_22.txt. No editar a mano.
+import Florentinos.Check
+
+/-!
+# F(22) ≥ 22
+
+Certificado `FR_22_22.txt` (22 filas, 22 símbolos). Técnica: `decide +kernel` sobre el
+verificador `check` (corrección: `check_correct`). Sin `native_decide`.
+
+Comentario del certificado: clásico p=23: filas a*j mod p, j=1..p-1, símbolo x -> x-1
+
+Cada fila va empaquetada en un natural en base 32 (dígito k = símbolo en la posición k), porque un
+literal con miles de números no se elabora; `gen.py` comprueba la ida y vuelta, y de todos modos el
+verificador chequea las filas que salen de desempaquetar (`rows_22_22`), no el archivo. Filas:
+
+```
+  0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+  1 3 5 7 9 11 13 15 17 19 21 0 2 4 6 8 10 12 14 16 18 20
+  2 5 8 11 14 17 20 0 3 6 9 12 15 18 21 1 4 7 10 13 16 19
+  3 7 11 15 19 0 4 8 12 16 20 1 5 9 13 17 21 2 6 10 14 18
+  4 9 14 19 1 6 11 16 21 3 8 13 18 0 5 10 15 20 2 7 12 17
+  5 11 17 0 6 12 18 1 7 13 19 2 8 14 20 3 9 15 21 4 10 16
+  6 13 20 4 11 18 2 9 16 0 7 14 21 5 12 19 3 10 17 1 8 15
+  7 15 0 8 16 1 9 17 2 10 18 3 11 19 4 12 20 5 13 21 6 14
+  8 17 3 12 21 7 16 2 11 20 6 15 1 10 19 5 14 0 9 18 4 13
+  9 19 6 16 3 13 0 10 20 7 17 4 14 1 11 21 8 18 5 15 2 12
+  10 21 9 20 8 19 7 18 6 17 5 16 4 15 3 14 2 13 1 12 0 11
+  11 0 12 1 13 2 14 3 15 4 16 5 17 6 18 7 19 8 20 9 21 10
+  12 2 15 5 18 8 21 11 1 14 4 17 7 20 10 0 13 3 16 6 19 9
+  13 4 18 9 0 14 5 19 10 1 15 6 20 11 2 16 7 21 12 3 17 8
+  14 6 21 13 5 20 12 4 19 11 3 18 10 2 17 9 1 16 8 0 15 7
+  15 8 1 17 10 3 19 12 5 21 14 7 0 16 9 2 18 11 4 20 13 6
+  16 10 4 21 15 9 3 20 14 8 2 19 13 7 1 18 12 6 0 17 11 5
+  17 12 7 2 20 15 10 5 0 18 13 8 3 21 16 11 6 1 19 14 9 4
+  18 14 10 6 2 21 17 13 9 5 1 20 16 12 8 4 0 19 15 11 7 3
+  19 16 13 10 7 4 1 21 18 15 12 9 6 3 0 20 17 14 11 8 5 2
+  20 18 16 14 12 10 8 6 4 2 0 21 19 17 15 13 11 9 7 5 3 1
+  21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+```
+-/
+
+namespace Florentinos
+
+/-- Las 22 filas del certificado, empaquetadas en base 32. -/
+def packed_22_22 : List Nat :=
+  [877989843404692497019985071278112,
+    834765728037076893128505678861409,
+    791541612697490765866837322604706,
+    748317526004084445959818199936227,
+    705094300405899397587410345376036,
+    661898657687189514920065689994597,
+    618674543188516663028575299064230,
+    576361579495957500357993780478439,
+    533137464155496306508858152848936,
+    489914239426225888217806742755945,
+    446690124059459637295062801065642,
+    432650472950470848181876093399051,
+    389426357583704597259132151708748,
+    346203132854434178968080741615757,
+    302979017513972985118945113986254,
+    260666053821413822448363595400463,
+    217441939322740970556873204470096,
+    174246296604031087889528549088657,
+    131023071005846039517120694528466,
+    87798984312439719610101571859987,
+    44574868972853592348433215603284,
+    1350753605237988456953823186581]
+
+/-- Las 22 filas del certificado. -/
+noncomputable def rows_22_22 : List (List Nat) := unpackRows 32 22 packed_22_22
+
+theorem check_22_22 : check 22 22 rows_22_22 = true := by decide +kernel
+
+/-- Las filas del certificado forman un rectángulo florentino (definición literal). -/
+theorem isFlorentine_22_22 : IsFlorentine 22 rows_22_22 := (check_correct check_22_22).2
+
+/-- **F(22) ≥ 22.** -/
+theorem florentine_22_22 : HasFlorentine 22 22 := hasFlorentine_of_check rows_22_22 check_22_22
+
+end Florentinos

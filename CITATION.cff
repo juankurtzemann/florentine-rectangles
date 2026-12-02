@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite them as below."
+title: "Florentine rectangles: new lower bounds and certificates"
+authors:
+  - family-names: Kurtzemann
+    given-names: Juan
+version: 1.0.0
+date-released: 2026-12-02
+license: CC-BY-4.0
+repository-code: "https://github.com/juankurtzemann/florentine-rectangles"
+keywords:
+  - Florentine rectangles
+  - Tuscan squares
+  - combinatorial designs
+  - lower bounds
+  - Lean 4

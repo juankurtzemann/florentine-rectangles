@@ -1,0 +1,13 @@
+{
+  "title": "Florentine rectangles: new lower bounds and certificates",
+  "upload_type": "dataset",
+  "creators": [{"name": "Kurtzemann, Juan"}],
+  "description": "<p>New lower bounds for F(N), the maximum number of rows of a Florentine rectangle on N symbols, with a certificate for every claim. Highlights: 8 rows for N = 20, 21, 24-27, 32, 33 (previous best 7 or less); 42 improved values for N &le; 100; 6 rows for every N from 6 to 1000; 8 rows for every N &equiv; 0, 1 (mod 8) with 16 &le; N &le; 319; a product theorem F(N1 N2) &ge; min(F(N1), p(N2) - 1), giving infinite families. Every rectangle passes two independent checkers and is formalized in Lean 4 (1424 cells, core Lean only, no sorry). Obtained with AI assistance (Claude, Anthropic) and computer search; not yet reviewed by a human expert.</p>",
+  "license": "cc-by-4.0",
+  "keywords": ["Florentine rectangles", "Tuscan squares", "combinatorial designs", "lower bounds", "Lean 4"],
+  "related_identifiers": [
+    {"identifier": "arXiv:2501.17725", "relation": "references", "scheme": "arxiv"},
+    {"identifier": "arXiv:2505.23881", "relation": "references", "scheme": "arxiv"},
+    {"identifier": "arXiv:2010.11070", "relation": "references", "scheme": "arxiv"}
+  ]
+}
