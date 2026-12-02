@@ -1,5 +1,7 @@
 # Florentine rectangles: new lower bounds and certificates
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24761448.svg)](https://doi.org/10.5281/zenodo.24761448)
+
 A **Florentine rectangle** r × N has r rows, each a permutation of N symbols, such that for any two distinct symbols a, b and any distance m ≥ 1, **at most one row** has b exactly m positions to the right of a. F(N) is the largest r for which one exists (so F(N) ≤ N). They are used, for example, to build sequence families with good correlation properties (see arXiv:2010.11070).
 
 This repository contains new lower bounds for F(N), a certificate (the actual rows) for every claim, two independent checkers, and a Lean 4 formalization.
@@ -123,7 +125,7 @@ cd lean && lake build   # roughly 20 minutes from scratch on one core
 
 ## How to cite
 
-See [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with a DOI.
+Juan Kurtzemann, *Florentine rectangles: new lower bounds and certificates*, Zenodo, 2026. DOI [10.5281/zenodo.24761448](https://doi.org/10.5281/zenodo.24761448). This DOI always points to the latest version; v1.0.0 is [10.5281/zenodo.24761449](https://doi.org/10.5281/zenodo.24761449). See also [`CITATION.cff`](CITATION.cff).
 
 ## License
 
